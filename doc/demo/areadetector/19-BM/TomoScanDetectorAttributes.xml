@@ -81,15 +81,19 @@
 
     <!-- Beamline: white-beam slits and filters, 19-BM-A.
          Slit1H/Slit1V are the synApps slit device on 19bmSoft m1-m4.
-         The filters are reported as raw stage positions in mm.  When the
-         filterbank database is loaded on 19bmSoft these become
-         19bmSoft:filter1:Position / filter2:Position, matching 7-BM. -->
+         Each filter bank is recorded twice: the raw stage position in mm
+         from the motor readback, and the human-readable material from the
+         filterbank database mbbo on 19bmSoft, matching 7-BM.  Keep both.
+         The mbbo reports the commanded detent, so it goes stale if a bank
+         is jogged by hand; the motor readback stays correct. -->
     <Attribute name="WB_Slit_H_Size"                type="EPICS_PV" source="19bmSoft:Slit1Hsize"               dbrtype="DBR_DOUBLE"  description="White-beam slit horizontal size (mm)"/>
     <Attribute name="WB_Slit_H_Center"              type="EPICS_PV" source="19bmSoft:Slit1Hcenter"             dbrtype="DBR_DOUBLE"  description="White-beam slit horizontal center (mm)"/>
     <Attribute name="WB_Slit_V_Size"                type="EPICS_PV" source="19bmSoft:Slit1Vsize"               dbrtype="DBR_DOUBLE"  description="White-beam slit vertical size (mm)"/>
     <Attribute name="WB_Slit_V_Center"              type="EPICS_PV" source="19bmSoft:Slit1Vcenter"             dbrtype="DBR_DOUBLE"  description="White-beam slit vertical center (mm)"/>
     <Attribute name="Filter_1_Position"             type="EPICS_PV" source="19bmSoft:m5.RBV"                   dbrtype="DBR_DOUBLE"  description="Filter bank 1 (upstream) position (mm)"/>
     <Attribute name="Filter_2_Position"             type="EPICS_PV" source="19bmSoft:m6.RBV"                   dbrtype="DBR_DOUBLE"  description="Filter bank 2 (downstream) position (mm)"/>
+    <Attribute name="Filter_1_Material"             type="EPICS_PV" source="19bmSoft:filter1:Position"         dbrtype="DBR_STRING"  description="Filter bank 1 (upstream) material"/>
+    <Attribute name="Filter_2_Material"             type="EPICS_PV" source="19bmSoft:filter2:Position"         dbrtype="DBR_STRING"  description="Filter bank 2 (downstream) material"/>
 
     <!-- Optics.  19-BM has no optics server; these are tomoscan IOC records. -->
     <Attribute name="ScintillatorType"              type="EPICS_PV" source="$(TC)ScintillatorType"             dbrtype="DBR_STRING"  description="Scintillator type"/>
