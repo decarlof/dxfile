@@ -104,8 +104,13 @@
     <Attribute name="CameraTubeLength"              type="EPICS_PV" source="$(TC)CameraTubeLength"             dbrtype="DBR_NATIVE"  description="Tube length (mm)"/>
     <Attribute name="CameraDistance"                type="EPICS_PV" source="19bmSoft:aero:m2.RBV"              dbrtype="DBR_DOUBLE"  description="Sample to detector distance (mm)"/>
 
-    <!-- Energy.  Filtered white beam; the mode record records which. -->
-    <Attribute name="Energy"                        type="EPICS_PV" source="$(TC)Energy"                       dbrtype="DBR_NATIVE"  description="Energy (keV)"/>
+    <!-- Energy.  19-BM has no monochromator: the beam is white, filtered by
+         the two F3-30 banks.  There is no single energy to record, and a
+         zero is worse than nothing because propagation-based phase retrieval
+         takes energy as an input and will silently use it.  Only the mode is
+         written, to source/energy_mode.  If a mean or effective energy is
+         ever wanted it should be derived from the filter materials, not
+         typed in by hand. -->
     <Attribute name="EnergyMode"                    type="EPICS_PV" source="$(TC)EnergyMode"                   dbrtype="DBR_STRING"  description="Energy mode"/>
 
     <!-- Rotation -->
