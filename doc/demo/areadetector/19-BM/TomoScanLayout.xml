@@ -140,6 +140,21 @@
             <dataset name="Center90Deg" source="ndattribute" ndattribute="Center90Deg" when="OnFileClose">
               <attribute name="units" source="constant" value="mm" type="string" />
             </dataset>
+            <dataset name="x_dial" source="ndattribute" ndattribute="SampleXDial" when="OnFileClose">
+              <attribute name="units" source="constant" value="mm" type="string" />
+            </dataset>
+            <dataset name="y_dial" source="ndattribute" ndattribute="SampleYDial" when="OnFileClose">
+              <attribute name="units" source="constant" value="mm" type="string" />
+            </dataset>
+            <dataset name="base_y_dial" source="ndattribute" ndattribute="SampleBaseYDial" when="OnFileClose">
+              <attribute name="units" source="constant" value="mm" type="string" />
+            </dataset>
+            <dataset name="Center0Deg_dial" source="ndattribute" ndattribute="Center0DegDial" when="OnFileClose">
+              <attribute name="units" source="constant" value="mm" type="string" />
+            </dataset>
+            <dataset name="Center90Deg_dial" source="ndattribute" ndattribute="Center90DegDial" when="OnFileClose">
+              <attribute name="units" source="constant" value="mm" type="string" />
+            </dataset>
           </group><!-- /setup -->
         </group><!-- /sample_motor_stack -->
 

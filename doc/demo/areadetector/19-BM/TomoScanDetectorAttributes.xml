@@ -128,6 +128,11 @@
     <Attribute name="SampleBaseY"                   type="EPICS_PV" source="19bmSoft:m23.RBV"                 dbrtype="DBR_DOUBLE"  description="Hexapod base lift (mm)"/>
     <Attribute name="Center0Deg"                    type="EPICS_PV" source="19bmSoft:m21.RBV"                 dbrtype="DBR_DOUBLE"  description="Centering stage at 0 deg (mm)"/>
     <Attribute name="Center90Deg"                   type="EPICS_PV" source="19bmSoft:m22.RBV"                 dbrtype="DBR_DOUBLE"  description="Centering stage at 90 deg (mm)"/>
+    <Attribute name="SampleXDial"                 type="EPICS_PV" source="19bmHXP:m1.DRBV"             dbrtype="DBR_DOUBLE"  description="Hexapod X, dial (mm)"/>
+    <Attribute name="SampleYDial"                 type="EPICS_PV" source="19bmHXP:m2.DRBV"             dbrtype="DBR_DOUBLE"  description="Hexapod Y, dial (mm)"/>
+    <Attribute name="SampleBaseYDial"             type="EPICS_PV" source="19bmSoft:m23.DRBV"           dbrtype="DBR_DOUBLE"  description="Hexapod base lift, dial (mm)"/>
+    <Attribute name="Center0DegDial"              type="EPICS_PV" source="19bmSoft:m21.DRBV"           dbrtype="DBR_DOUBLE"  description="Centering stage at 0 deg, dial (mm)"/>
+    <Attribute name="Center90DegDial"             type="EPICS_PV" source="19bmSoft:m22.DRBV"           dbrtype="DBR_DOUBLE"  description="Centering stage at 90 deg, dial (mm)"/>
 
     <!-- Detector-side optics stages.  No 7-BM equivalent: 7-BM reads its optics
          from mctOptics, which 19-BM does not run.  OpticsZ is the same PV as
